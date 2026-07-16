@@ -3,7 +3,7 @@ import React, { useState, useMemo, useRef, useCallback } from 'react';
 // Main App component for the Cash Up application
 const App = () => {
     // Till float is now a fixed value of £200, as per user's request.
-    const TILL_FLOAT_VALUE = 200;
+    const TILL_FLOAT_VALUE = 150;
 
     // State for cash totals per denomination entered by the user
     // Initialized to 0 for number type inputs.
@@ -21,6 +21,10 @@ const App = () => {
         gratuity2: 0,
         card3: 0,
         gratuity3: 0,
+        card4: 0,
+        gratuity4: 0,
+        card5: 0,
+        gratuity5: 0,
     });
 
     // State for petty cash incurred (formerly expenses)
@@ -84,12 +88,12 @@ const App = () => {
 
     // Memoized calculation for total card payments (sum of all three card machine totals)
     const totalCardPayments = useMemo(() => {
-        return cardReadings.card1 + cardReadings.card2 + cardReadings.card3;
+        return cardReadings.card1 + cardReadings.card2 + cardReadings.card3 + cardReadings.card4 + cardReadings.card5;
     }, [cardReadings]);
 
     // Memoized calculation for total gratuity from all three card machines
     const totalCardGratuity = useMemo(() => {
-        return cardReadings.gratuity1 + cardReadings.gratuity2 + cardReadings.gratuity3;
+        return cardReadings.gratuity1 + cardReadings.gratuity2 + cardReadings.gratuity3 + cardReadings.gratuity4 + cardReadings.gratuity5;
     }, [cardReadings]);
 
     // Memoized calculation for combined gratuity (Card + Cash) - for display purposes
@@ -117,6 +121,10 @@ const App = () => {
             gratuity2: 0,
             card3: 0,
             gratuity3: 0,
+            card4: 0,
+            gratuity4: 0,
+            card5: 0,
+            gratuity5: 0,
         });
         setPettyCash(0);
         setZReport(0);
@@ -274,7 +282,7 @@ const App = () => {
             `Difference = ${formatSignedCurrency(overallDifference).replace('£', '')}` // Remove '£' for email difference
         );
         // Set recipient to tabactakings@gmail.com
-        const mailtoLink = `mailto:tabactakings@gmail.com?subject=${emailSubject}&body=${emailBody}`;
+        const mailtoLink = `mailto:?subject=${emailSubject}&body=${emailBody}`;
         window.location.href = mailtoLink;
     }, [getDisplayDayAndDate, zReport, totalCardPayments, cashTakingsAfterFloat, pettyCash, totalCardGratuity, cashGratuity, totalCombinedGratuity, discounts, overallDifference]);
 
@@ -347,7 +355,7 @@ const App = () => {
                 <div className="mb-6 p-4 bg-purple-50/20 rounded-lg"> {/* Muted background */}
                     <h2 className="text-xl font-semibold text-purple-800 mb-3">Card Machine Readings</h2>
 
-                    {[1, 2, 3].map(i => (
+                    {[1, 2, 3, 4, 5].map(i => (
                         <div key={`card-machine-${i}`} className="mb-4 p-3 bg-purple-100/20 rounded-lg"> {/* Muted background */}
                             <h3 className="text-lg font-medium text-purple-700 mb-2">Card Machine {i}</h3>
                             <div className="flex items-center justify-between mb-2">
